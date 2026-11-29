@@ -108,7 +108,21 @@
     </section>
 
     <section class="container section" id="reconstruction" aria-labelledby="reconstruction-title"><div class="section-heading"><h2 id="reconstruction-title">Reconstruction</h2><p>Recover task-relevant geometry and physical properties, then refine them through action replay.</p></div>
-      <div class="reconstruction-layout"><figure class="paper-figure"><button class="zoom-figure" data-image="assets/figures/reconstruction.webp" data-caption="Representative reconstructed assets: rigid, articulated, and deformable objects." aria-label="Enlarge reconstructed object examples"><img src="assets/figures/reconstruction.webp" width="1800" height="1350" loading="lazy" alt="Reconstructed drawer, box, cup stand, containers, blocks, headphones, dishes, fruit, garment, pillow, and tools."></button></figure><div class="reconstruction-copy"><h3>Interaction-grounded assets</h3><p>The reconstruction agent checks how objects respond to the robot, using contact and motion discrepancies to guide scene revisions.</p><dl><div><dt>Rigid objects</dt><dd>Geometry, pose, and appearance</dd></div><div><dt>Articulated objects</dt><dd>Joint structure and interactive motion</dd></div><div><dt>Deformable objects</dt><dd>Task-relevant shape and physical behavior</dd></div></dl></div></div>
+      <div class="reconstruction-layout">
+        <figure class="paper-figure" id="asset-slideshow" aria-label="Reconstructed assets">
+          <div class="asset-frame">
+            <button class="zoom-figure" data-image="assets/figures/reconstruction.webp" data-caption="Representative reconstructed assets: rigid, articulated, and deformable objects." aria-label="Enlarge reconstructed object examples"><img src="assets/figures/reconstruction.webp" width="1800" height="1350" loading="lazy" alt="Reconstructed drawer, box, cup stand, containers, blocks, headphones, dishes, fruit, garment, pillow, and tools."></button>
+            <video src="assets/web/asset-scene.mp4" poster="assets/posters/asset-scene.webp" width="656" height="520" muted playsinline preload="none" aria-label="A simulated humanoid at a table with the reconstructed objects." hidden></video>
+          </div>
+          <div class="asset-controls" role="group" aria-label="Asset slideshow controls" hidden>
+            <button type="button" class="asset-toggle" aria-label="Pause slideshow">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path class="pause-icon" d="M3 2h4v12H3zm6 0h4v12H9z"/><path class="play-icon" d="M4 2v12l9-6z"/></svg>
+            </button>
+            <button type="button" class="asset-slide" aria-label="Show asset overview" aria-pressed="true"></button>
+            <button type="button" class="asset-slide" aria-label="Show animated scene" aria-pressed="false"></button>
+          </div>
+        </figure>
+        <div class="reconstruction-copy"><h3>Interaction-grounded assets</h3><p>The reconstruction agent checks how objects respond to the robot, using contact and motion discrepancies to guide scene revisions.</p><dl><div><dt>Rigid objects</dt><dd>Geometry, pose, and appearance</dd></div><div><dt>Articulated objects</dt><dd>Joint structure and interactive motion</dd></div><div><dt>Deformable objects</dt><dd>Task-relevant shape and physical behavior</dd></div></dl></div></div>
     </section>
 
     <section class="band" id="generalization" aria-labelledby="generalization-title"><div class="container section"><div class="section-heading heading-with-stat"><div><h2 id="generalization-title">Generalization</h2><p>Adapt a demonstrated skill across sampled object placements.</p></div><div class="inline-stat"><strong>93.8<span>%</span></strong><span>planning success · 720 / 768 layouts</span></div></div><figure class="paper-figure generation-figure"><button class="zoom-figure" data-image="assets/figures/generation.webp" data-caption="Planning outcomes on nine tasks. Green dots indicate successful plans; crosses indicate failures." aria-label="Enlarge trajectory generalization results"><img src="assets/figures/generation.webp" width="2400" height="1564" loading="lazy" alt="Nine task examples with sampled layouts, planning successes and failures, and task-level success rates."></button><figcaption>Nine manipulation tasks with varied object layouts. The pooled rate measures planning success before execution checks.</figcaption></figure></div></section>

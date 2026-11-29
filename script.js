@@ -456,6 +456,72 @@ figureDialog.addEventListener('click', event => {
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) figureDialog.close();
 });
 
+function initAssetSlideshow() {
+  const figure = $('#asset-slideshow');
+  if (!figure) return;
+
+  const still = figure.querySelector('.zoom-figure');
+  const scene = figure.querySelector('video');
+  const toggle = figure.querySelector('.asset-toggle');
+  const slideButtons = [...figure.querySelectorAll('.asset-slide')];
+  const stillDurationMs = 4500;
+  let enabled = !motionPreference.matches;
+  let visible = false;
+  let timer;
+
+  function selectSlide(index) {
+    still.hidden = index !== 0;
+    scene.hidden = index !== 1;
+    slideButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    if (!scene.hidden) scene.currentTime = 0;
+    updatePlayback();
+  }
+
+  function updatePlayback() {
+    clearTimeout(timer);
+    toggle.classList.toggle('is-paused', !enabled);
+    toggle.setAttribute('aria-label', enabled ? 'Pause slideshow' : 'Play slideshow');
+    if (!enabled || !visible || document.hidden || figureDialog.open || still.matches(':focus-visible')) {
+      scene.pause();
+      return;
+    }
+    if (scene.hidden) {
+      scene.pause();
+      timer = setTimeout(() => selectSlide(1), stillDurationMs);
+    } else {
+      scene.play().catch(error => {
+        // If autoplay is blocked, show the scene poster for one slide instead.
+        if (error.name !== 'AbortError' && enabled && visible && !document.hidden && !scene.hidden) {
+          clearTimeout(timer);
+          timer = setTimeout(() => selectSlide(0), stillDurationMs);
+        }
+      });
+    }
+  }
+
+  scene.addEventListener('ended', () => selectSlide(0));
+  slideButtons.forEach((button, i) => button.addEventListener('click', () => selectSlide(i)));
+  toggle.addEventListener('click', () => {
+    enabled = !enabled;
+    updatePlayback();
+  });
+  motionPreference.addEventListener('change', () => {
+    enabled = !motionPreference.matches;
+    updatePlayback();
+  });
+  still.addEventListener('focus', updatePlayback);
+  still.addEventListener('blur', updatePlayback);
+  document.addEventListener('visibilitychange', updatePlayback);
+  new MutationObserver(updatePlayback).observe(figureDialog, { attributes: true, attributeFilter: ['open'] });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= 0.2;
+    updatePlayback();
+  }, { threshold: [0, 0.2] }).observe(figure);
+  figure.querySelector('.asset-controls').hidden = false;
+  updatePlayback();
+}
+initAssetSlideshow();
+
 const navObserver = new IntersectionObserver(entries => entries.forEach(entry => {
   if (!entry.isIntersecting) return;
   $$('#project-nav a').forEach(link => {
