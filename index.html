@@ -115,11 +115,13 @@
             <video src="assets/web/asset-scene.mp4" poster="assets/posters/asset-scene.webp" width="656" height="520" muted playsinline preload="none" aria-label="A simulated humanoid at a table with the reconstructed objects." hidden></video>
           </div>
           <div class="asset-controls" role="group" aria-label="Asset slideshow controls" hidden>
+            <div class="asset-options">
+              <button type="button" class="asset-slide" aria-pressed="true">Asset overview</button>
+              <button type="button" class="asset-slide" aria-pressed="false">Scene animation</button>
+            </div>
             <button type="button" class="asset-toggle" aria-label="Pause slideshow">
               <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path class="pause-icon" d="M3 2h4v12H3zm6 0h4v12H9z"/><path class="play-icon" d="M4 2v12l9-6z"/></svg>
             </button>
-            <button type="button" class="asset-slide" aria-label="Show asset overview" aria-pressed="true"></button>
-            <button type="button" class="asset-slide" aria-label="Show animated scene" aria-pressed="false"></button>
           </div>
         </figure>
         <div class="reconstruction-copy"><h3>Interaction-grounded assets</h3><p>The reconstruction agent checks how objects respond to the robot, using contact and motion discrepancies to guide scene revisions.</p><dl><div><dt>Rigid objects</dt><dd>Geometry, pose, and appearance</dd></div><div><dt>Articulated objects</dt><dd>Joint structure and interactive motion</dd></div><div><dt>Deformable objects</dt><dd>Task-relevant shape and physical behavior</dd></div></dl></div></div>
