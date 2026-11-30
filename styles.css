@@ -268,7 +268,7 @@ figcaption { font-size: 16px; color: var(--text); line-height: 1.75; text-align:
   overflow-x: auto;
   font: .9375rem/1.6 ui-monospace, monospace;
 }
-.paper-citation code { display: block; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+.paper-citation code { display: block; max-width: 100%; white-space: break-spaces; overflow-wrap: anywhere; font: inherit; }
 footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 28px; }
 footer > a:last-child { font-size: 16px; color: var(--text); }
 footer .wordmark { font-size: 18px; }
