@@ -246,18 +246,29 @@ figcaption { font-size: 16px; color: var(--text); line-height: 1.75; text-align:
 .task-rollouts .carousel-arrow { top: calc((100cqw * 9 / 16) / 2); transform: translateY(-50%); }
 .task-rollouts .carousel-stage { container-type: inline-size; }
 .citation-section { padding: 54px 0; }
-.paper-citation {
-  margin: 23px 0 0;
+.citation-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  max-width: 100%;
+  margin-top: 23px;
   padding: clamp(.875rem, 2vw, 1.5rem);
   border: 1px solid #ccd9e2;
   border-radius: 8px;
   background: #fff;
   color: #273c4c;
-  font: .9375rem/1.6 ui-monospace, monospace;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }
-.paper-citation code { font: inherit; }
+.citation-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem .75rem; }
+.copy-status { font-size: .875rem; }
+#copy-citation { min-height: 44px; padding: .45rem .85rem; border: 1px solid #bdcbd6; border-radius: 6px; background: var(--tint); color: var(--accent); font-weight: 600; }
+#copy-citation:hover { background: #e5edf3; }
+.paper-citation {
+  min-width: 0;
+  margin: 0;
+  overflow-x: auto;
+  font: .9375rem/1.6 ui-monospace, monospace;
+}
+.paper-citation code { display: block; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
 footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 28px; }
 footer > a:last-child { font-size: 16px; color: var(--text); }
 footer .wordmark { font-size: 18px; }

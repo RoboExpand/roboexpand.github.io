@@ -13,7 +13,7 @@ const script = readFileSync(resolve(root, 'script.js'), 'utf8');
 const { TASKS, EVALUATIONS, ROLLOUTS, GENERATED_DATA, APPEARANCE_KEYS } = vm.runInNewContext(script.slice(0, script.indexOf('const $ =')) + '; ({TASKS,EVALUATIONS,ROLLOUTS,GENERATED_DATA,APPEARANCE_KEYS})', Object.create(null), {timeout:1000});
 const files = new Set(['index.html','styles.css','script.js','favicon.svg','.nojekyll']);
 for (const match of html.matchAll(/(?:src|poster|data-src|data-image|href)="([^"#]+)"/g)) {
-  if (!/^(?:https?:|data:)/.test(match[1])) files.add(match[1]);
+  if (!/^(?:https?:|data:)/.test(match[1])) files.add(match[1].split('?')[0]);
 }
 for (const task of Object.keys(TASKS)) {
   files.add(`assets/web/demo-${task}.mp4`);

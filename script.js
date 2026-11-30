@@ -495,6 +495,33 @@ function initAssetSlideshow() {
 }
 initAssetSlideshow();
 
+const copyCitation = $('#copy-citation');
+if (copyCitation) {
+  const entry = $('#bibtex-entry');
+  const status = $('.copy-status');
+  copyCitation.closest('.citation-tools').hidden = false;
+  let feedbackTimer;
+  copyCitation.addEventListener('click', async () => {
+    clearTimeout(feedbackTimer);
+    try {
+      await navigator.clipboard.writeText(entry.textContent);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(entry);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      if (!document.execCommand?.('copy')) {
+        status.textContent = 'BibTeX selected. Use your browser’s Copy command.';
+        return;
+      }
+      selection.removeAllRanges();
+    }
+    status.textContent = 'Copied!';
+    feedbackTimer = setTimeout(() => { status.textContent = ''; }, 2500);
+  });
+}
+
 const navObserver = new IntersectionObserver(entries => entries.forEach(entry => {
   if (!entry.isIntersecting) return;
   $$('#project-nav a').forEach(link => {
