@@ -3,16 +3,17 @@
 Project page for **RoboExpand: A Real2Sim2Real Data Engine with Agentic Reconstruction and Multi-View Video Generation**.
 
 - Website: [roboexpand.github.io](https://roboexpand.github.io/)
-- Code: [RoboExpand/RoboExpand](https://github.com/RoboExpand/RoboExpand)
+- Paper: [arXiv:2611.36418](https://arxiv.org/abs/2611.36418)
+- Code: Coming soon.
 
-The site presents the pipeline, reconstructed assets, trajectory generalization, multi-view video transfer, generated training data, and real-world policy rollouts. arXiv, Hugging Face model links, and BibTeX will be added when available.
+The site presents the pipeline, reconstructed assets, trajectory generalization, multi-view video transfer, generated training data, and real-world policy rollouts.
 
 ## Repository
 
 ```text
 index.html        Project information, figures, and section structure
 styles.css        Desktop layout and visual styles
-script.js         Resource links, media configuration, video carousels
+script.js         Media configuration and video carousels
 assets/           Only the images and videos used by the live site
 scripts/          Local preview, packaging, and optional media preparation
 .nojekyll         Serve the static site directly through GitHub Pages
@@ -33,7 +34,7 @@ Open [localhost:8000](http://127.0.0.1:8000). The preview server supports HTTP R
 ## Maintenance
 
 - Edit project text and section structure in `index.html`.
-- Set publication and model URLs in `PROJECT_LINKS` in `script.js`.
+- Update the project resource links in `index.html`.
 - Update the selected examples through `TASKS`, `EVALUATIONS`, `GENERATED_DATA`, and `ROLLOUTS` in `script.js`.
 - Keep only referenced website files under `assets/`.
 

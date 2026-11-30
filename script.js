@@ -1,7 +1,5 @@
 "use strict";
 
-// Fill in these URLs when the corresponding resources are released.
-const PROJECT_LINKS = { arxiv: "", code: "https://github.com/RoboExpand/RoboExpand", model: "" };
 const TASKS = {
   lemon: { name: "Lemon placement", robot: "Astribot", stem: "astribot-s1-lemon", description: "Pick up the lemon and place it inside the target tray." },
   cup: { name: "Cup handover", robot: "Astribot", stem: "astribot-s1-cup", description: "Pick up the cup, transfer it between arms, and rehang it on the other side of the stand." },
@@ -185,31 +183,6 @@ const APPEARANCE_KEYS = {
 };
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
-let toastTimer;
-
-function notify(message) {
-  const notice = $('#notification');
-  notice.textContent = message;
-  notice.classList.add('visible');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => notice.classList.remove('visible'), 3500);
-}
-
-$$('[data-resource]').forEach(link => {
-  const url = PROJECT_LINKS[link.dataset.resource];
-  if (url) {
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.querySelector('.soon')?.remove();
-  } else {
-    link.setAttribute('aria-label', `${link.textContent.replace('Soon', '').trim()} — coming soon`);
-    link.addEventListener('click', event => {
-      event.preventDefault();
-      notify('This resource will be available soon.');
-    });
-  }
-});
 
 const menu = $('.menu-toggle');
 const navInner = $('.nav-inner');
